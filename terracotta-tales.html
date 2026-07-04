@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terracotta Tales — Bengali Fusion Dining, Gulshan-Tejgaon</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Karla:wght@300;400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#221811;
+    --bg-panel:#2b2018;
+    --bg-panel-2:#332619;
+    --clay:#c1613f;
+    --clay-bright:#e08355;
+    --clay-deep:#8a3f28;
+    --sand:#eee0c8;
+    --moss:#7c8a5e;
+    --glow:#e6a94f;
+    --line:rgba(238,224,200,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--bg); color:var(--sand); font-family:'Karla',sans-serif; font-weight:300; overflow-x:hidden; }
+  .font-display{ font-family:'Spectral',serif; }
+  .font-bn{ font-family:'Noto Sans Bengali',sans-serif; }
+  .text-clay{ color:var(--clay); }
+  .text-clay-bright{ color:var(--clay-bright); }
+  .text-glow{ color:var(--glow); }
+  .bg-panel{ background:var(--bg-panel); }
+  .bg-panel-2{ background:var(--bg-panel-2); }
+  .border-line{ border-color:var(--line); }
+  ::selection{ background:var(--clay); color:var(--bg); }
+
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-delay-1{ transition-delay:.12s; }
+  .reveal-delay-2{ transition-delay:.24s; }
+  .reveal-delay-3{ transition-delay:.36s; }
+
+  #nav{ transition:background-color .4s ease, backdrop-filter .4s ease, border-color .4s ease; }
+  #nav.scrolled{ background-color:rgba(34,24,17,0.78); backdrop-filter:blur(14px) saturate(140%); -webkit-backdrop-filter:blur(14px) saturate(140%); border-bottom:1px solid var(--line); }
+
+  /* hero */
+  .hero-wrap{ position:relative; min-height:100vh; overflow:hidden; }
+  .clay-texture{
+    position:absolute; inset:0; z-index:0;
+    background:
+      radial-gradient(ellipse 70% 50% at 20% 15%, rgba(193,97,63,0.16), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 80%, rgba(230,169,79,0.10), transparent 60%),
+      var(--bg);
+  }
+  .clay-texture::before{
+    content:''; position:absolute; inset:0;
+    background-image:radial-gradient(circle, rgba(238,224,200,0.05) 1px, transparent 1.4px);
+    background-size:22px 22px;
+    opacity:.5;
+  }
+  .lantern{
+    position:absolute; width:14px; height:20px; border-radius:3px;
+    background:radial-gradient(circle at 50% 40%, var(--glow), var(--clay-deep) 75%);
+    box-shadow:0 0 16px 4px rgba(230,169,79,0.45);
+    animation:flicker 3.4s ease-in-out infinite;
+  }
+  .lantern::before{ content:''; position:absolute; top:-6px; left:50%; transform:translateX(-50%); width:2px; height:8px; background:rgba(238,224,200,0.3); }
+  @keyframes flicker{ 0%,100%{opacity:.75; transform:translateY(0) scale(1);} 45%{opacity:1; transform:translateY(-3px) scale(1.05);} 70%{opacity:.6;} }
+
+  .subtitle-rotator{ position:relative; height:1.6em; overflow:hidden; }
+  .subtitle-rotator span{ position:absolute; left:0; right:0; opacity:0; transform:translateY(12px); animation:rotateSub 9s infinite; }
+  .subtitle-rotator span:nth-child(1){ animation-delay:0s; }
+  .subtitle-rotator span:nth-child(2){ animation-delay:3s; }
+  .subtitle-rotator span:nth-child(3){ animation-delay:6s; }
+  @keyframes rotateSub{
+    0%{ opacity:0; transform:translateY(12px); }
+    6%{ opacity:1; transform:translateY(0); }
+    30%{ opacity:1; transform:translateY(0); }
+    36%{ opacity:0; transform:translateY(-12px); }
+    100%{ opacity:0; }
+  }
+
+  /* signature: ripple + lantern divider */
+  .ripple-strip{ position:relative; height:120px; overflow:hidden; }
+  .ripple-strip svg{ position:absolute; bottom:0; left:0; width:100%; height:100%; }
+  .ripple-line{ animation:driftRipple 12s ease-in-out infinite; }
+  @keyframes driftRipple{ 0%,100%{ transform:translateX(0); } 50%{ transform:translateX(-24px); } }
+  .lantern-dot{ fill:var(--glow); opacity:.35; transition:opacity .6s ease; }
+  .lantern-dot.lit{ opacity:1; filter:drop-shadow(0 0 6px rgba(230,169,79,0.8)); }
+
+  .btn-clay{
+    position:relative; overflow:hidden; isolation:isolate;
+    background:var(--clay); color:var(--bg);
+    transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease;
+  }
+  .btn-clay::before{
+    content:''; position:absolute; inset:0; z-index:-1;
+    background:linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.5) 35%, transparent 50%);
+    transform:translateX(-140%);
+  }
+  .btn-clay:hover::before{ transform:translateX(140%); transition:transform .9s ease; }
+  .btn-clay:hover{ transform:translateY(-2px); box-shadow:0 10px 24px -6px rgba(193,97,63,0.5); }
+
+  .btn-outline{ border:1px solid var(--line); color:var(--sand); transition:border-color .4s ease, color .4s ease, transform .4s ease; }
+  .btn-outline:hover{ border-color:var(--clay-bright); color:var(--clay-bright); transform:translateY(-2px); }
+
+  .feature-card{ border:1px solid var(--line); transition:transform .55s cubic-bezier(.2,.8,.2,1), border-color .55s ease, background-color .55s ease; }
+  .feature-card:hover{ transform:translateY(-6px) scale(1.015); border-color:var(--clay); background-color:var(--bg-panel-2); }
+
+  .tab-btn{ color:rgba(238,224,200,0.5); border-bottom:1px solid transparent; transition:color .35s ease, border-color .35s ease; }
+  .tab-btn.active{ color:var(--clay-bright); border-color:var(--clay); }
+  .menu-panel{ display:none; }
+  .menu-panel.active{ display:grid; animation:fadeIn .55s ease; }
+  @keyframes fadeIn{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:translateY(0);} }
+
+  .dish-card{ border:1px solid var(--line); overflow:hidden; transition:transform .5s cubic-bezier(.2,.8,.2,1), border-color .5s ease; }
+  .dish-card:hover{ transform:translateY(-4px); border-color:var(--clay); }
+  .dish-media > div{ transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+  .dish-card:hover .dish-media > div{ transform:scale(1.08); }
+
+  .quote-mark{ font-family:'Spectral',serif; color:var(--clay); opacity:.5; }
+  .divider-clay{ width:56px; height:2px; background:var(--clay); }
+
+  .star{ color:var(--glow); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--clay-bright); outline-offset:3px; }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- NAV -->
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-5">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="#home" class="font-display text-xl md:text-2xl tracking-wide text-sand">Terracotta <span class="text-clay">Tales</span></a>
+    <div class="hidden md:flex items-center gap-10 text-sm tracking-wide">
+      <a href="#home" class="hover:text-clay-bright transition-colors duration-300">Home</a>
+      <a href="#menu" class="hover:text-clay-bright transition-colors duration-300">Menu</a>
+      <a href="#story" class="hover:text-clay-bright transition-colors duration-300">Our Story</a>
+      <a href="#contact" class="hover:text-clay-bright transition-colors duration-300">Contact</a>
+    </div>
+    <a href="https://www.foodpanda.com.bd/restaurant/wc4t/terracotta-tales" target="_blank" rel="noopener" class="btn-clay px-5 py-2.5 rounded-full text-sm font-medium tracking-wide">Order Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero-wrap flex items-center justify-center">
+  <div class="clay-texture"></div>
+  <div id="lanterns"></div>
+
+  <div class="relative z-10 text-center px-6 max-w-4xl mx-auto pt-16">
+    <p class="font-bn text-lg md:text-xl text-clay tracking-wide mb-4 reveal in">টেরাকোটা টেলস</p>
+    <h1 class="font-display text-5xl md:text-7xl font-medium text-sand mb-5 reveal in reveal-delay-1">
+      Terracotta <span class="italic text-clay-bright">Tales</span>
+    </h1>
+    <div class="subtitle-rotator max-w-xl mx-auto text-base md:text-lg text-sand/70 mb-10 reveal in reveal-delay-2">
+      <span>Bengali roots, told in clay and cane lantern light</span>
+      <span>A pond, a rooftop, and a plate of home</span>
+      <span>Beside Aarong, Tejgaon — worth finding</span>
+    </div>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal in reveal-delay-3">
+      <a href="#contact" class="btn-clay px-8 py-3.5 rounded-full text-sm font-medium tracking-wide">Reserve a Table</a>
+      <a href="https://www.foodpanda.com.bd/restaurant/wc4t/terracotta-tales" target="_blank" rel="noopener" class="btn-outline px-8 py-3.5 rounded-full text-sm font-medium tracking-wide">
+        <i class="fa-solid fa-bowl-food mr-2"></i>Order Delivery
+      </a>
+    </div>
+    <div class="flex items-center justify-center gap-1.5 mt-9 text-sm text-sand/60 reveal in reveal-delay-3">
+      <i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star star"></i><i class="fa-solid fa-star-half-stroke star"></i>
+      <span class="ml-2">Rated highly across 2,500+ Google reviews</span>
+    </div>
+  </div>
+
+  <a href="#features" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-sand/50 text-xs tracking-widest flex flex-col items-center gap-2">
+    <span>SCROLL</span>
+    <i class="fa-solid fa-chevron-down animate-bounce"></i>
+  </a>
+</section>
+
+<!-- RIPPLE / LANTERN SIGNATURE STRIP -->
+<section class="bg-panel border-y border-line py-14 px-6">
+  <div class="max-w-5xl mx-auto text-center reveal">
+    <p class="font-display text-xl md:text-2xl text-sand/90 italic mb-8">
+      "A small pond wraps the outdoor seating — cane lanterns light the walk from table to table."
+    </p>
+    <div class="ripple-strip max-w-2xl mx-auto">
+      <svg viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg">
+        <path class="ripple-line" d="M0,70 Q50,40 100,70 T200,70 T300,70 T400,70 T500,70 T600,70" fill="none" stroke="rgba(238,224,200,0.18)" stroke-width="2"/>
+        <path class="ripple-line" d="M0,85 Q50,60 100,85 T200,85 T300,85 T400,85 T500,85 T600,85" fill="none" stroke="rgba(193,97,63,0.22)" stroke-width="2" style="animation-delay:-3s;"/>
+        <circle class="lantern-dot" cx="60" cy="35" r="5"/>
+        <circle class="lantern-dot" cx="180" cy="25" r="5"/>
+        <circle class="lantern-dot" cx="300" cy="38" r="5"/>
+        <circle class="lantern-dot" cx="420" cy="22" r="5"/>
+        <circle class="lantern-dot" cx="540" cy="34" r="5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="py-24 md:py-32 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="text-clay text-sm tracking-[0.25em] mb-3">HOW TO VISIT</p>
+      <h2 class="font-display text-3xl md:text-4xl">Rooftop, patio, or straight to your door</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="feature-card reveal bg-panel rounded-2xl p-8">
+        <i class="fa-solid fa-water text-clay text-2xl mb-5"></i>
+        <h3 class="font-display text-xl mb-3">Pond-Side Patio</h3>
+        <p class="text-sand/60 text-sm leading-relaxed">Outdoor seating wraps a small lake, lit by clay lanterns — best held for evenings and monsoon-season visits.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1 bg-panel rounded-2xl p-8">
+        <i class="fa-solid fa-fire-flame-simple text-clay text-2xl mb-5"></i>
+        <h3 class="font-display text-xl mb-3">Rooftop Kebabs</h3>
+        <p class="text-sand/60 text-sm leading-relaxed">The top floor is fired up for kebabs and grills, with greenery on every side and room for larger groups.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2 bg-panel rounded-2xl p-8">
+        <i class="fa-solid fa-motorcycle text-clay text-2xl mb-5"></i>
+        <h3 class="font-display text-xl mb-3">Delivery &amp; Pickup</h3>
+        <p class="text-sand/60 text-sm leading-relaxed">Full menu available for delivery through foodpanda, or call ahead for in-store pickup near Aarong Tejgaon.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="py-24 md:py-32 px-6 bg-panel border-y border-line">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="text-clay text-sm tracking-[0.25em] mb-3">FROM THE KITCHEN</p>
+      <h2 class="font-display text-3xl md:text-4xl mb-4">Menu Highlights</h2>
+      <p class="text-sand/50 max-w-lg mx-auto text-sm">Old Dhaka bhoj classics next to a fusion menu built for the rooftop crowd.</p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-6 md:gap-12 mb-12 reveal text-sm md:text-base tracking-wide">
+      <button class="tab-btn active pb-2" data-tab="bengali">Bengali Classics</button>
+      <button class="tab-btn pb-2" data-tab="fusion">Fusion &amp; Grill</button>
+      <button class="tab-btn pb-2" data-tab="sweets">Sweets &amp; Drinks</button>
+    </div>
+
+    <div id="menu-panels">
+      <div class="menu-panel active grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-panel="bengali">
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#8a3f28,#2b2018);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Chingri Paturi</h4><p class="text-sand/50 text-xs">Prawn steamed in pumpkin &amp; bottle-gourd leaves, mustard, coconut</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#7c8a5e,#241a13);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Bhorta Platter</h4><p class="text-sand/50 text-xs">Daal, begun, tomato &amp; aloo bhorta, served with white rice</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#a1552f,#231810);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Duck Bhuna</h4><p class="text-sand/50 text-xs">Slow-cooked duck curry, served over bhuna khichuri</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#c1613f,#271a11);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Luchi &amp; Alur Dom</h4><p class="text-sand/50 text-xs">Puffed fried bread with a spiced potato curry</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#8a3f28,#221811);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Loitta Fish Fry</h4><p class="text-sand/50 text-xs">Crisp-fried Bombay duck fish, a Dhaka favourite</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#e6a94f,#2b2018);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Morog Polao</h4><p class="text-sand/50 text-xs">Fragrant chicken pulao, a house favourite</p></div>
+        </div>
+      </div>
+
+      <div class="menu-panel grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-panel="fusion">
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#c1613f,#241a13);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Prawn Malai Curry</h4><p class="text-sand/50 text-xs">Prawns simmered in a rich coconut-milk gravy</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#8a3f28,#231810);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Lamb Kebab Platter</h4><p class="text-sand/50 text-xs">Rooftop-grilled lamb, served with naan and chips</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#a1552f,#271a11);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Chicken Tikka Porota Roll</h4><p class="text-sand/50 text-xs">Charred chicken tikka rolled in a flaky porota</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#7c8a5e,#221811);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Seafood Pasta</h4><p class="text-sand/50 text-xs">Squid, prawn and herbs tossed through pasta</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#e6a94f,#271a11);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Cream of Mushroom Soup</h4><p class="text-sand/50 text-xs">Paired well with masala tea, guests say</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#c1613f,#221811);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Club Sandwich &amp; Fries</h4><p class="text-sand/50 text-xs">A café-corner staple, light and quick</p></div>
+        </div>
+      </div>
+
+      <div class="menu-panel grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-panel="sweets">
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#e6a94f,#241a13);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Doi Bora</h4><p class="text-sand/50 text-xs">Lentil fritters soaked in seasoned yogurt &amp; tamarind chutney</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#c1613f,#271a11);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Paan Ice Cream</h4><p class="text-sand/50 text-xs">A betel-leaf take on a classic dessert</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#8a3f28,#221811);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Reshmi Jilapi</h4><p class="text-sand/50 text-xs">Silken jilapi, a Ramadan-platter favourite</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#a1552f,#231810);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Masala Tea</h4><p class="text-sand/50 text-xs">Spiced and served hot, best on the patio</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#7c8a5e,#241a13);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">Faluda</h4><p class="text-sand/50 text-xs">Layered and chilled, a hot-weather regular</p></div>
+        </div>
+        <div class="dish-card rounded-xl bg-panel-2">
+          <div class="dish-media h-40 overflow-hidden"><div class="w-full h-full" style="background:linear-gradient(135deg,#e6a94f,#221811);"></div></div>
+          <div class="p-5"><h4 class="font-display text-lg text-clay-bright mb-1">House Milkshakes</h4><p class="text-sand/50 text-xs">Vanilla and chocolate, rotating seasonal flavours</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="py-24 md:py-32 px-6">
+  <div class="max-w-4xl mx-auto text-center">
+    <p class="text-clay text-sm tracking-[0.25em] mb-4 reveal">OUR STORY</p>
+    <h2 class="font-display text-3xl md:text-5xl mb-8 leading-tight reveal reveal-delay-1">
+      Built from <span class="italic text-clay-bright">clay, cane, and memory</span> —
+      a home-warmed space beside Aarong.
+    </h2>
+    <p class="text-sand/60 leading-relaxed max-w-2xl mx-auto reveal reveal-delay-2">
+      Terracotta Tales sits adjoined to Aarong's Tejgaon branch, a joint venture paying homage to
+      Bangladesh's handcrafted history. Bamboo lighting, cane lanterns, terracotta tile art, and
+      hand-shaped Tepa Putul dolls fill the space, designed to wrap guests in the textures of a rural
+      mud house — while the kitchen keeps to heart-warming, soulful Bengali dishes, from luchi and
+      bhorta to rooftop kebabs.
+    </p>
+    <div class="divider-clay mx-auto mt-10 reveal reveal-delay-3"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="py-24 md:py-32 px-6 bg-panel border-y border-line">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="text-clay text-sm tracking-[0.25em] mb-3">FROM OUR GUESTS</p>
+      <h2 class="font-display text-3xl md:text-4xl">Loved for the food, the pond, and the lanterns</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="reveal bg-panel-2 border border-line rounded-2xl p-8">
+        <span class="quote-mark text-5xl leading-none">"</span>
+        <p class="text-sand/70 text-sm leading-relaxed -mt-4 mb-5">Loved the cozy atmosphere and the outdoor space — the mushroom soup and coffee were a perfect combo on a cloudy afternoon.</p>
+        <p class="font-display text-clay-bright">Google Guide</p>
+        <p class="text-sand/40 text-xs">Verified visit</p>
+      </div>
+      <div class="reveal reveal-delay-1 bg-panel-2 border border-line rounded-2xl p-8">
+        <span class="quote-mark text-5xl leading-none">"</span>
+        <p class="text-sand/70 text-sm leading-relaxed -mt-4 mb-5">One of the best Bengali kitchens in Gulshan — the chicken korma with polao went beyond expectation, and the décor is genuinely beautiful.</p>
+        <p class="font-display text-clay-bright">Google Guide</p>
+        <p class="text-sand/40 text-xs">Verified visit</p>
+      </div>
+      <div class="reveal reveal-delay-2 bg-panel-2 border border-line rounded-2xl p-8">
+        <span class="quote-mark text-5xl leading-none">"</span>
+        <p class="text-sand/70 text-sm leading-relaxed -mt-4 mb-5">Hosted a dinner here for a foreign delegation and the service, the setting, and the plating all held up beautifully.</p>
+        <p class="font-display text-clay-bright">Google Guide</p>
+        <p class="text-sand/40 text-xs">Verified visit</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact" class="py-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-3 gap-12 mb-16">
+      <div class="reveal">
+        <h3 class="font-display text-2xl text-clay-bright mb-4">Terracotta Tales</h3>
+        <p class="text-sand/50 text-sm leading-relaxed mb-1">210/B Tejgaon–Gulshan Link Road</p>
+        <p class="text-sand/50 text-sm leading-relaxed mb-1">Adjoined to Aarong, Tejgaon</p>
+        <p class="text-sand/50 text-sm leading-relaxed">Dhaka 1208, Bangladesh</p>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <h4 class="text-clay text-sm tracking-[0.2em] mb-4">HOURS &amp; CONTACT</h4>
+        <p class="text-sand/50 text-sm mb-1">Indoor, patio &amp; rooftop seating</p>
+        <p class="text-sand/50 text-sm mb-1">৳800–1,000 per person, approx.</p>
+        <a href="tel:+8801300488127" class="text-sand/70 text-sm hover:text-clay-bright transition-colors duration-300 block mt-2">
+          <i class="fa-solid fa-phone mr-2"></i>+880 1300-488127
+        </a>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <h4 class="text-clay text-sm tracking-[0.2em] mb-4">ORDER &amp; VISIT</h4>
+        <a href="https://www.foodpanda.com.bd/restaurant/wc4t/terracotta-tales" target="_blank" rel="noopener" class="btn-clay inline-block px-6 py-3 rounded-full text-sm font-medium mb-3">
+          <i class="fa-solid fa-motorcycle mr-2"></i>Order on foodpanda
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Terracotta+Tales+Tejgaon+Gulshan+Link+Road+Dhaka" target="_blank" rel="noopener" class="btn-outline block text-center px-6 py-3 rounded-full text-sm font-medium mb-3">
+          <i class="fa-solid fa-location-dot mr-2"></i>Get Directions
+        </a>
+        <div class="flex items-center gap-4 justify-center mt-4 text-sand/50 text-lg">
+          <a href="https://www.facebook.com/p/Terracotta-Tales-100076751167184/" target="_blank" rel="noopener" class="hover:text-clay-bright transition-colors duration-300"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://www.instagram.com/terracotta_tales_/" target="_blank" rel="noopener" class="hover:text-clay-bright transition-colors duration-300"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-line pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sand/30 text-xs">
+      <p>&copy; 2026 Terracotta Tales · A joint venture with Aarong, Emerald Restaurants</p>
+      <p class="font-bn">টেরাকোটা টেলস</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector(`.menu-panel[data-panel="${btn.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // ambient lanterns in hero
+  const lanternsWrap = document.getElementById('lanterns');
+  const positions = [
+    {left:'8%', top:'22%'}, {left:'18%', top:'55%'}, {left:'88%', top:'18%'},
+    {left:'80%', top:'62%'}, {left:'50%', top:'12%'}, {left:'30%', top:'75%'},
+    {left:'68%', top:'40%'}
+  ];
+  positions.forEach((p, i) => {
+    const l = document.createElement('div');
+    l.className = 'lantern';
+    l.style.left = p.left; l.style.top = p.top;
+    l.style.animationDelay = (i * 0.4) + 's';
+    lanternsWrap.appendChild(l);
+  });
+
+  // sequential lantern-dot lighting in the ripple strip
+  const dots = document.querySelectorAll('.lantern-dot');
+  let dotIndex = 0;
+  setInterval(() => {
+    dots.forEach(d => d.classList.remove('lit'));
+    dots[dotIndex % dots.length].classList.add('lit');
+    dotIndex++;
+  }, 700);
+</script>
+</body>
+</html>
